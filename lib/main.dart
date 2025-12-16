@@ -1,11 +1,8 @@
-// lib/main.dart (VERSIÓN FINAL CON FLUJO DINÁMICO)
+// lib/main.dart
 
 import 'package:flutter/material.dart';
 import 'pages/home_screen.dart';
-import 'pages/nuevopago.dart'; // Importación de la página de pago
-// No necesitamos importar 'banco.dart' o 'validacion.dart' si solo se acceden
-// mediante navegación directa (MaterialPageRoute) desde otras páginas.
-// Dejamos la importación si BiopagoHomeScreen o alguna otra ruta la necesita.
+import 'pages/nuevopago.dart';
 
 void main() {
   runApp(const BiopagoApp());
@@ -34,10 +31,6 @@ class BiopagoApp extends StatelessWidget {
 
         // Ruta para la pantalla de ingreso de datos (punto de inicio del proceso de pago)
         '/nuevo_pago': (context) => const NuevoPagoScreen(),
-
-        // <<< RUTA ELIMINADA: '/seleccionar_banco' >>>
-        // NOTA: 'BancoScreen' ahora recibe argumentos (cedula, monto)
-        // y se llama usando 'MaterialPageRoute' desde 'NuevoPagoScreen'.
       },
     );
   }

@@ -1,25 +1,18 @@
 // lib/pages/exit.dart
 
 import 'package:flutter/material.dart';
-// Asumimos que la estructura PagoData sigue disponible para mostrar los detalles
 import '../models/pago_data.dart';
 
 class ExitScreen extends StatelessWidget {
   static const Color bdvRed = Color(0xFFE4002B);
   static const Color bdvDarkGray = Color(0xFF616161);
-  static const Color bdvGreen = Color(
-    0xFF00B000,
-  ); // Color verde para 'Aceptada'
+  static const Color bdvGreen = Color(0xFF00B000);
 
   // Constantes de diseño
   static const double iconSize = 28.0;
   static const double iconMargin = 10.0;
   static const double detailsHorizontalPadding = iconSize + iconMargin;
-
-  // Usamos un PagoData (o similar) para alimentar la información
   final PagoData pagoData;
-
-  // Para el código de autorización que no está en PagoData (lo simularemos)
   final String codigoAutorizacion;
 
   const ExitScreen({
@@ -28,15 +21,12 @@ class ExitScreen extends StatelessWidget {
     this.codigoAutorizacion = '263282', // Dato simulado
   });
 
-  // ... (otros widgets auxiliares _buildInfoCard, _buildSuccessIndicator, _buildAmountCard permanecen INALTERADOS) ...
-
   // Widget auxiliar para las tarjetas de Información (Cliente / Pago)
   Widget _buildInfoCard({
     required IconData icon,
     required String title,
     required List<MapEntry<String, String>> details,
   }) {
-    // Implementación original
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.all(15),
@@ -71,7 +61,6 @@ class ExitScreen extends StatelessWidget {
             ],
           ),
 
-          // Detalles con Padding para alinearse con el título
           Padding(
             padding: const EdgeInsets.only(left: detailsHorizontalPadding),
             child: Column(
@@ -101,7 +90,6 @@ class ExitScreen extends StatelessWidget {
 
   // Widget para el indicador de Compra Aceptada
   Widget _buildSuccessIndicator() {
-    // Implementación original
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.all(15),
@@ -128,7 +116,6 @@ class ExitScreen extends StatelessWidget {
 
   // Widget para mostrar el Monto
   Widget _buildAmountCard() {
-    // Implementación original
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
       padding: const EdgeInsets.all(15),
@@ -146,7 +133,7 @@ class ExitScreen extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          pagoData.monto, // Monto del pago
+          pagoData.monto,
           style: const TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.normal,
@@ -159,21 +146,18 @@ class ExitScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Usamos el color de fondo del Scaffold para el contenedor inferior (gris claro)
     final Color bottomContainerColor = Colors.grey[50]!;
 
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
         backgroundColor: bdvRed,
-        // Icono de Menú (tres barras)
         leading: const Icon(Icons.menu, color: Colors.white),
         title: const Text(
           'BiopagoBDV',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
         ),
         iconTheme: const IconThemeData(color: Colors.white),
-        // Quitamos la sombra del AppBar
         elevation: 0,
       ),
       body: Stack(
@@ -216,9 +200,6 @@ class ExitScreen extends StatelessWidget {
                     ), // Dato simulado
                   ],
                 ),
-                // **AJUSTE CLAVE:** Espacio extra para que el último elemento no quede tapado por el botón
-                // El tamaño del botón fijo es aprox. 50 (altura) + 20 (padding vertical) + bottomSafeArea.
-                // 100-120px es generalmente suficiente. Mantendremos 200 para seguridad visual.
                 const SizedBox(height: 200),
               ],
             ),
@@ -232,7 +213,7 @@ class ExitScreen extends StatelessWidget {
             child: Container(
               // Fondo gris claro
               color: bottomContainerColor,
-              // Usamos MediaQuery.of(context).padding.bottom para incluir el área segura (notch, barra de navegación)
+
               padding: EdgeInsets.only(
                 left: 20,
                 right: 20,
@@ -241,15 +222,12 @@ class ExitScreen extends StatelessWidget {
               ),
               child: SizedBox(
                 width: double.infinity,
-                height: 50, // Altura fija para el botón
+                height: 50,
                 child: ElevatedButton(
                   onPressed: () {
-                    // Acción al finalizar: Navegar al menú principal o inicio
-                    // Navegar a la primera ruta (generalmente la pantalla de inicio o menú principal)
                     Navigator.popUntil(context, (route) => route.isFirst);
                   },
                   style: ElevatedButton.styleFrom(
-                    // Color de fondo del botón ROJO
                     backgroundColor: bdvRed,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(5.0),
@@ -259,7 +237,6 @@ class ExitScreen extends StatelessWidget {
                   child: const Text(
                     'MENÚ PRINCIPAL',
                     style: TextStyle(
-                      // Color del texto BLANCO
                       color: Colors.white,
                       fontSize: 18,
                       fontWeight: FontWeight.w500,

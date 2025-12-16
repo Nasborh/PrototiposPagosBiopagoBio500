@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-// Asegúrate de que este archivo 'banco.dart' exista en lib/pages/
 import 'banco.dart';
 
 // --------------------------------------------------------------------------
@@ -92,7 +91,7 @@ class IDInputFormatter extends TextInputFormatter {
 }
 
 // --------------------------------------------------------------------------
-// --- WIDGET PRINCIPAL DE LA PANTALLA (MODIFICADO) ---
+// --- WIDGET PRINCIPAL DE LA PANTALLA ---
 // --------------------------------------------------------------------------
 
 class NuevoPagoScreen extends StatefulWidget {
@@ -133,7 +132,6 @@ class _NuevoPagoScreenState extends State<NuevoPagoScreen> {
 
   // <<< FUNCIÓN DE ENVÍO Y VALIDACIÓN MANUAL >>>
   void _submitForm() {
-    // 1. Limpiamos los errores anteriores y preparamos las variables
     setState(() {
       _idErrorText = null;
       _amountErrorText = null;
@@ -174,10 +172,8 @@ class _NuevoPagoScreenState extends State<NuevoPagoScreen> {
     }
 
     if (!isValid) {
-      return; // Si isValid es false, la función termina aquí.
+      return;
     }
-
-    // --- CÓDIGO DE NAVEGACIÓN (Solo se ejecuta si es válido) ---
 
     String idPrefix = _selectedIdPrefix;
     String fullId = '$idPrefix-$idNumberClean';
@@ -205,7 +201,6 @@ class _NuevoPagoScreenState extends State<NuevoPagoScreen> {
       ),
     );
   }
-  // <<< FIN DE LA FUNCIÓN DE ENVÍO >>>
 
   // Widget auxiliar para los botones de prefijo (V, E, J, G, etc.)
   Widget _buildPrefixButton(String text) {
@@ -268,9 +263,6 @@ class _NuevoPagoScreenState extends State<NuevoPagoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Obtenemos la altura del teclado
-    // final double keyboardHeight = MediaQuery.of(context).viewInsets.bottom; // Ya no es necesaria
-
     return Scaffold(
       // Permite que el contenido se desplace cuando aparece el teclado
       resizeToAvoidBottomInset: true,
@@ -412,7 +404,7 @@ class _NuevoPagoScreenState extends State<NuevoPagoScreen> {
                             ),
                           ],
                         ),
-                        // <<< ERROR DE MONTO MANUAL >>>
+
                         if (_amountErrorText != null)
                           Padding(
                             padding: const EdgeInsets.only(top: 5.0),
@@ -428,21 +420,18 @@ class _NuevoPagoScreenState extends State<NuevoPagoScreen> {
                     ),
                   ),
 
-                  // Pequeño espacio para evitar que el último campo de texto quede pegado al botón cuando no hay teclado
                   const SizedBox(height: 10),
                 ],
               ),
             ),
           ),
 
-          // 2. Botón de Continuar (Fijo y se mueve con el teclado)
-          // CORRECCIÓN: Se utiliza un Padding fijo ya que Scaffold maneja el ajuste por la aparición del teclado.
           Padding(
             padding: const EdgeInsets.only(
               left: 20.0,
               right: 20.0,
               top: 10.0,
-              bottom: 10.0, // <-- Se usa un padding fijo.
+              bottom: 10.0,
             ),
             child: SizedBox(
               width: double.infinity,

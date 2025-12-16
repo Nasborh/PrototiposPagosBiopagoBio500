@@ -2,9 +2,7 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
-// Asegúrate de que PagoData exista en tu carpeta models/
 import '../models/pago_data.dart';
-// Asegúrate de tener este archivo 'exit.dart' creado
 import 'exit.dart';
 
 class ValidacionScreen extends StatefulWidget {
@@ -53,7 +51,7 @@ class _ValidacionScreenState extends State<ValidacionScreen> {
       () {
         if (mounted) {
           setState(() {
-            _isProcessing = true; // El overlay aparece
+            _isProcessing = true;
           });
 
           _redirectionTimer = Timer(
@@ -76,7 +74,7 @@ class _ValidacionScreenState extends State<ValidacionScreen> {
   void _cancelProcess() {
     _processingTimer?.cancel();
     _redirectionTimer?.cancel();
-    Navigator.pop(context); // Vuelve a la pantalla anterior
+    Navigator.pop(context);
   }
 
   // Widget auxiliar para cada sección de información (Cliente / Pago)
@@ -246,15 +244,10 @@ class _ValidacionScreenState extends State<ValidacionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[50],
-
-      // *** AJUSTE CLAVE 1: Permite que el body se extienda detrás del AppBar ***
       extendBodyBehindAppBar: true,
-
-      // *** AJUSTE CLAVE 2: Permite que el body se extienda detrás del bottomNavigationBar ***
       extendBody: true,
 
       appBar: AppBar(
-        // Opacidad completa, el Overlay lo cubrirá
         backgroundColor: ValidacionScreen.bdvRed,
         title: const Text(
           'BiopagoBDV',
@@ -265,9 +258,7 @@ class _ValidacionScreenState extends State<ValidacionScreen> {
 
       body: Stack(
         children: [
-          // 1. Contenido principal (Scrollable)
           SingleChildScrollView(
-            // *** AJUSTE CLAVE 3: Padding superior para mover el contenido debajo del AppBar ***
             padding: EdgeInsets.only(
               top: MediaQuery.of(context).padding.top + kToolbarHeight + 20.0,
               left: 20.0,
@@ -301,8 +292,6 @@ class _ValidacionScreenState extends State<ValidacionScreen> {
               ],
             ),
           ),
-
-          // 2. El Overlay de Procesando, que ahora solo muestra la caja de diálogo
           _buildProcessingOverlay(),
         ],
       ),

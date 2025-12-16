@@ -14,7 +14,7 @@ class PagoData {
     required this.instrumento,
   });
 
-  // Método opcional para imprimir los datos (útil para debugging)
+  // Método opcional para imprimir los datos
   @override
   String toString() {
     return 'PagoData(Cédula: $cedula, Monto: $monto, Banco: $banco, Instrumento: $instrumento)';

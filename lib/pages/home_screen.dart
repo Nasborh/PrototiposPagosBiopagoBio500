@@ -12,9 +12,7 @@ class BiopagoHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Usamos un color ligeramente diferente si la imagen de fondo no cubre por completo
       backgroundColor: Colors.grey[50],
-      // 1. App Bar Roja (Mantenida por contexto del banco)
       appBar: AppBar(
         backgroundColor: bdvRed,
         title: const Text(
@@ -28,13 +26,12 @@ class BiopagoHomeScreen extends StatelessWidget {
       ),
       body: Stack(
         children: [
-          // 3. Fondo con la imagen 'assets/fondo.png'
+          // 1. Imagen de Fondo
           Container(
             decoration: const BoxDecoration(
               image: DecorationImage(
-                image: AssetImage('assets/fondo.png'), // Ruta de la imagen
-                fit: BoxFit.cover, // Ajuste para cubrir toda el área
-                // Alineación para priorizar la parte inferior
+                image: AssetImage('assets/fondo.png'),
+                fit: BoxFit.cover,
                 alignment: Alignment.bottomCenter,
               ),
             ),
@@ -47,7 +44,6 @@ class BiopagoHomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 const SizedBox(height: 30),
-                // Título "BiopagoBDV"
                 const SizedBox(
                   width: double.infinity,
                   child: Text(
@@ -63,7 +59,7 @@ class BiopagoHomeScreen extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                // Opciones del Menú (Ajustadas para la nueva apariencia)
+                // Opciones del Menú
                 _MenuOption(
                   icon: Icons.credit_card_outlined,
                   text: 'Nuevo pago',
@@ -128,15 +124,14 @@ class _MenuOption extends StatelessWidget {
         ],
       ),
       child: Material(
-        color: Colors.transparent, // Permite que el InkWell sea transparente
+        color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(5.0),
           child: Row(
             children: <Widget>[
-              // Columna de Icono (Lateral Rojo)
               Container(
-                width: 70, // Ancho de la sección del icono
+                width: 70,
                 padding: const EdgeInsets.symmetric(vertical: 10.0),
                 decoration: const BoxDecoration(
                   color: bdvRed,
@@ -146,22 +141,16 @@ class _MenuOption extends StatelessWidget {
                   ),
                 ),
                 child: Center(
-                  // Contenedor circular blanco
                   child: Container(
-                    padding: const EdgeInsets.all(5.0), // Espaciado del círculo
+                    padding: const EdgeInsets.all(5.0),
                     decoration: const BoxDecoration(
-                      color: Colors.white, // Color del círculo
-                      shape: BoxShape.circle, // Forma circular
+                      color: Colors.white,
+                      shape: BoxShape.circle,
                     ),
-                    child: Icon(
-                      icon,
-                      color: bdvRed, // Color del icono: Rojo BDV
-                      size: 30, // Tamaño del icono ajustado al círculo
-                    ),
+                    child: Icon(icon, color: bdvRed, size: 30),
                   ),
                 ),
               ),
-              // Texto de la opción
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 20.0),

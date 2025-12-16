@@ -1,8 +1,8 @@
 // lib/pages/banco.dart
 
 import 'package:flutter/material.dart';
-import '../models/pago_data.dart'; // Cambiado a 'pago_data.dart' (asumiendo misma carpeta)
-import 'validacion.dart'; // Asegúrate de que esta ruta es correcta
+import '../models/pago_data.dart';
+import 'validacion.dart';
 
 // --------------------------------------------------------------------------
 // --- 1. MODELO DE DATOS Y ARREGLO DE BANCOS ---
@@ -76,14 +76,7 @@ class BancoScreen extends StatefulWidget {
 class _BancoScreenState extends State<BancoScreen> {
   static const Color bdvRed = Color(0xFFE4002B);
   static const Color bdvDarkGray = Color.fromARGB(255, 152, 152, 152);
-
-  // Fondo de la pantalla: Se cambió de Colors.grey[50] a un gris más oscuro
-  static const Color backgroundDarkerGray = Color.fromARGB(
-    255,
-    244,
-    241,
-    241,
-  ); // Ejemplo de un gris más oscuro que 50
+  static const Color backgroundDarkerGray = Color.fromARGB(255, 244, 241, 241);
 
   // Variables de Estado para la lógica de selección
   String? _selectedBankName;
@@ -118,7 +111,6 @@ class _BancoScreenState extends State<BancoScreen> {
     final query = _searchController.text.toLowerCase();
 
     setState(() {
-      // Limpiamos el error al empezar a escribir
       _bankErrorText = null;
 
       if (query.isEmpty) {
@@ -281,8 +273,6 @@ class _BancoScreenState extends State<BancoScreen> {
                       setState(() {
                         _isExpanded[bank.nombre] = !expanded;
 
-                        // Si se expande, deseleccionar cualquier opción de cuenta principal para evitar ambigüedad
-                        // Esto asegura que el usuario elija una de las opciones desplegadas o se quede sin selección
                         if (expanded == false) {
                           _selectedBankName = null;
                           _selectedAccountType = null;
@@ -310,7 +300,7 @@ class _BancoScreenState extends State<BancoScreen> {
                 top: 8,
                 bottom: 8,
               ),
-              // Usamos Column y Container para que sea un botón por fila (ancho completo)
+
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: bdvExtraOptions.map((option) {
@@ -319,32 +309,25 @@ class _BancoScreenState extends State<BancoScreen> {
                       _selectedAccountType == option;
 
                   return Padding(
-                    padding: const EdgeInsets.only(
-                      bottom: 8.0,
-                    ), // Espacio entre botones
+                    padding: const EdgeInsets.only(bottom: 8.0),
                     child: GestureDetector(
                       onTap: () {
                         setState(() {
                           _selectedBankName = bank.nombre;
                           _selectedAccountType = option;
-                          // Limpiamos el error al seleccionar
                           _bankErrorText = null;
                         });
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 15,
-                          vertical:
-                              10, // Aumentado el padding vertical para que parezca un botón de ancho completo
+                          vertical: 10,
                         ),
                         decoration: BoxDecoration(
                           color: isSelected ? bdvDarkGray : Colors.grey[300],
-                          borderRadius: BorderRadius.circular(
-                            8.0,
-                          ), // Borde ligeramente redondeado
+                          borderRadius: BorderRadius.circular(8.0),
                         ),
-                        alignment: Alignment
-                            .centerLeft, // Alinear el texto a la izquierda
+                        alignment: Alignment.centerLeft,
                         child: Text(
                           option,
                           style: TextStyle(
@@ -367,7 +350,6 @@ class _BancoScreenState extends State<BancoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Se usó el gris más oscuro para el fondo
       backgroundColor: backgroundDarkerGray,
       appBar: AppBar(
         backgroundColor: bdvRed,
@@ -385,7 +367,6 @@ class _BancoScreenState extends State<BancoScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Center(
-                  // <<< TÍTULO CENTRADO >>>
                   child: Text(
                     'Seleccione el medio de pago',
                     style: const TextStyle(
@@ -408,7 +389,6 @@ class _BancoScreenState extends State<BancoScreen> {
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    // CAMBIO REALIZADO: Fondo blanco para el buscador
                     fillColor: Colors.white,
                     contentPadding: const EdgeInsets.symmetric(
                       vertical: 10,
@@ -473,8 +453,7 @@ class _BancoScreenState extends State<BancoScreen> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed:
-                      _navigateToValidation, // <<< Llamamos a la función de validación
+                  onPressed: _navigateToValidation,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: bdvRed,
                     shape: RoundedRectangleBorder(
